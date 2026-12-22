@@ -19,7 +19,7 @@ function buildFullCard(p) {
     ${buildLinks(p)}
   `;
 
-  const carousel = buildCarousel(getCardImages(p), p.title, { contain: !!p.imageContain });
+  const carousel = buildCarousel(getCardImages(p), p.title, { contain: !!p.imageContain, position: p.imagePosition, href: p.imageLink });
   if (carousel) card.insertBefore(carousel, card.firstChild);
 
   const video = buildVideo(p.video);

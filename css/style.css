@@ -486,6 +486,7 @@ body {
 /* =============================================
    3D MODEL VIEWER
 ============================================= */
+.carousel + .model-viewer { border-top: 1px solid var(--gray-3); }
 .model-viewer__stage {
   position: relative;
   aspect-ratio: 16 / 9;

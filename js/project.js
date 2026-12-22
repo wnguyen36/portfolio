@@ -49,7 +49,10 @@ if (!project) {
     const heroEl = content.querySelector("#_hero_slot");
     heroEl.removeAttribute("id");
     if (images.length) {
-      heroEl.appendChild(buildCarousel(images, project.title, { contain: !!project.imageContain }));
+      heroEl.appendChild(buildCarousel(images, project.title, {
+        contain: !!(project.imageContain || project.imagePosition),
+        href: project.imageLink,
+      }));
     }
     const video = buildVideo(project.video);
     if (video) heroEl.appendChild(video);

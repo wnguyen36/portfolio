@@ -13,7 +13,11 @@
 //  • categories sets which filters on projects.html show it.
 //    A new category name adds its own filter button.
 //  • models: [{ src, label }] adds a 3D viewer (STL files) to the
-//    project page; poster is the still image its card shows.
+//    project page; poster is the still image its card shows
+//    when the project has no photos.
+//  • imagePosition picks which part of a tall photo its card shows
+//    ("center 70%" = lower down); the project page shows all of it.
+//  • imageLink opens a file (e.g. a PDF) when the picture is clicked.
 // ============================================================
 
 const PROJECTS = [
@@ -43,6 +47,8 @@ const PROJECTS = [
     description:
       "Built a clip-on attachment for surgical graspers that measures grip force and sounds an alarm when it passes a set threshold.",
     tags: ["Arduino", "C++", "Fusion 360"],
+    image: "assets/grasper1.webp",
+    imagePosition: "center 70%",
     poster: "assets/models/grasper-poster.webp",
     models: [
       { src: "assets/models/grasper-load-cell-mount.stl", label: "Load cell mount" },
@@ -109,7 +115,9 @@ const PROJECTS = [
     year: "2026",
     description:
       "Created a functional EGG monitor prototype that measures and analyzes gastric activity. Uses a Python script for reading and a MATLAB script for signal processing. Developed a MATLAB-only simulation to prove logic with 80 simulated gastric readings.",
-    tags: ["Python", "MATLAB", "Signal Processing"]
+    tags: ["Python", "MATLAB", "Signal Processing"],
+    image: "assets/egg1.webp",
+    imagePosition: "center 62%"
   },
   {
     slug: "electrochemical-sensor-array",
@@ -120,6 +128,8 @@ const PROJECTS = [
     description:
       "Fabricated 10+ configurations of an at-line electrochemical sensor array to measure crucial parameters in bioreactors. Designed and printed 5+ iterations of a custom cap used for electroplating in bulk.",
     tags: ["Fusion 360", "3D Printing", "PDMS Molding", "Electroplating", "Soldering"],
+    image: "assets/sensor1.webp",
+    imagePosition: "center 55%",
     poster: "assets/models/electroplating-cap-poster.webp",
     models: [{ src: "assets/models/electroplating-cap.stl", label: "Electroplating cap" }]
   },
@@ -141,7 +151,12 @@ const PROJECTS = [
     year: "2026",
     description:
       "Proposed a stem cell and autograft hybrid therapy to address ABCA12 mutations responsible for Harlequin Ichthyosis. Presented proposal in poster and research paper format.",
-    tags: ["Gene Therapy", "Stem Cells", "Research Proposal"]
+    tags: ["Gene Therapy", "Stem Cells", "Research Proposal"],
+    link: "assets/bmed3600-poster.pdf",
+    linkLabel: "View the poster",
+    image: "assets/bmed3600-poster.webp",
+    imagePosition: "top",
+    imageLink: "assets/bmed3600-poster.pdf"
   },
   {
     slug: "tegaderm-redesign",
@@ -218,8 +233,10 @@ function getLightbox() {
 
 // Builds a carousel DOM element for the given image list.
 // Pass contain=true to use object-fit:contain (shows full image, no cropping).
+// Pass position to choose which part of a cropped image shows.
+// Pass href to open that file on click instead of the lightbox.
 // Returns null when images is empty.
-function buildCarousel(images, altText, { contain = false } = {}) {
+function buildCarousel(images, altText, { contain = false, position = "", href = "" } = {}) {
   if (!images || images.length === 0) return null;
 
   const el = document.createElement("div");
@@ -235,9 +252,15 @@ function buildCarousel(images, altText, { contain = false } = {}) {
   `;
 
   const img = el.querySelector(".carousel__img");
+  img.style.objectPosition = position;
+  if (href) img.style.cursor = "pointer";
 
   img.addEventListener("click", (e) => {
     e.stopPropagation();
+    if (href) {
+      window.open(href, "_blank", "noopener");
+      return;
+    }
     const lb = getLightbox();
     lb.querySelector(".lightbox__img").src = img.src;
     lb.querySelector(".lightbox__img").alt = img.alt;
