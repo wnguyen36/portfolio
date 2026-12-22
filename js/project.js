@@ -20,7 +20,7 @@ if (!project) {
   document.title = `${project.title} — William Nguyen`;
 
   const images = getImages(project);
-  const hasMedia = images.length || project.video;
+  const hasMedia = images.length || project.video || project.models;
 
   const paragraphs = (project.description || project.blurb)
     .split("\n")
@@ -53,6 +53,7 @@ if (!project) {
     }
     const video = buildVideo(project.video);
     if (video) heroEl.appendChild(video);
+    if (project.models) heroEl.appendChild(buildModelViewer(project));
   }
 }
 

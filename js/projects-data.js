@@ -10,11 +10,16 @@
 //  • Optional fields: context (course, club, lab or event),
 //    tags, image/images/video, and either link + linkLabel
 //    or links: [{ url, label }] for more than one.
+//  • categories sets which filters on projects.html show it.
+//    A new category name adds its own filter button.
+//  • models: [{ src, label }] adds a 3D viewer (STL files) to the
+//    project page; poster is the still image its card shows.
 // ============================================================
 
 const PROJECTS = [
   {
     slug: "seaad-transcriptomics",
+    categories: ["Computational"],
     title: "SEA-AD Single-Nucleus Transcriptomics Analysis of Microglia",
     year: "2026",
     //blurb: "A scRNA-seq analysis of 240k microglia that quantifies how they shift into disease-associated activation states across Alzheimer's severity and genetic risk",
@@ -31,15 +36,22 @@ const PROJECTS = [
   },
   {
     slug: "surgical-grasper-attachment",
+    categories: ["Devices"],
     title: "Force-Sensing Surgical Grasper Attachment",
-    context: "GT Medical Robotics Club, Fall 2026",
-    year: "2026",
+    context: "GT Medical Robotics Club",
+    year: "Fall 2026",
     description:
       "Built a clip-on attachment for surgical graspers that measures grip force and sounds an alarm when it passes a set threshold.",
-    tags: ["Arduino", "C++", "Fusion 360"]
+    tags: ["Arduino", "C++", "Fusion 360"],
+    poster: "assets/models/grasper-poster.webp",
+    models: [
+      { src: "assets/models/grasper-load-cell-mount.stl", label: "Load cell mount" },
+      { src: "assets/models/grasper-finger-ring-block.stl", label: "Finger ring block" }
+    ]
   },
   {
     slug: "iv-failure-mode-detection",
+    categories: ["Devices", "Software"],
     title: "Multisensor IV Failure-Mode Detection & Monitoring System",
     year: "2026",
     //blurb: "Designed and prototyped a low-cost, multi-sensor attachment for gravity-based IV systems that detects and classifies three failure modes",
@@ -56,6 +68,7 @@ const PROJECTS = [
   },
   {
     slug: "roominate",
+    categories: ["Software"],
     title: "Roominate: Collaborative 3D Dorm Room Planner",
     context: "HackGT 2026",
     year: "2026",
@@ -73,6 +86,7 @@ const PROJECTS = [
   },
   {
     slug: "injurfree-basketball",
+    categories: ["Software", "Computational"],
     title: "InjurFree: Biomechanical Injury Prevention for Basketball Athletes",
     year: "2026",
     //blurb: "Developed a functional prototype of a web application that analyzes basketball clips to detect injury-prone movements and provide feedback to athletes and coaches",
@@ -89,6 +103,7 @@ const PROJECTS = [
   },
   {
     slug: "egg-monitor",
+    categories: ["Devices", "Computational"],
     title: "Electrogastrogram (EGG) Monitor for Gallstone-Risk Analysis in GLP-1 Patients",
     context: "BMED 2250",
     year: "2026",
@@ -98,15 +113,19 @@ const PROJECTS = [
   },
   {
     slug: "electrochemical-sensor-array",
+    categories: ["Devices", "Biotech"],
     title: "At-Line Electrochemical Sensor Array & Custom Electroplating Cap",
     context: "Yeo Research Group",
     year: "2026",
     description:
       "Fabricated 10+ configurations of an at-line electrochemical sensor array to measure crucial parameters in bioreactors. Designed and printed 5+ iterations of a custom cap used for electroplating in bulk.",
-    tags: ["Fusion 360", "3D Printing", "PDMS Molding", "Electroplating", "Soldering"]
+    tags: ["Fusion 360", "3D Printing", "PDMS Molding", "Electroplating", "Soldering"],
+    poster: "assets/models/electroplating-cap-poster.webp",
+    models: [{ src: "assets/models/electroplating-cap.stl", label: "Electroplating cap" }]
   },
   {
     slug: "unet-nuclei-prediction",
+    categories: ["Computational"],
     title: "U-Net Model for Nuclei Location Prediction",
     context: "Integrative Systems Biology Lab",
     year: "2026",
@@ -116,6 +135,7 @@ const PROJECTS = [
   },
   {
     slug: "harlequin-ichthyosis-proposal",
+    categories: ["Biotech"],
     title: "Ex Vivo Lentiviral Correction of ABCA12 in Basal Stem Cells for Infantile Harlequin Ichthyosis (Proposal)",
     context: "BMED 3600",
     year: "2026",
@@ -125,6 +145,7 @@ const PROJECTS = [
   },
   {
     slug: "tegaderm-redesign",
+    categories: ["Devices"],
     title: "Skin-Sensitive Tegaderm Redesign",
     year: "2025",
     //blurb: "Semester-long design and prototyping project to improve the Tegaderm (clear wound dressing) to be more accessible for patients with sensitive skin/eczema",
@@ -244,6 +265,68 @@ function buildCarousel(images, altText, { contain = false } = {}) {
     el.querySelector(".carousel__btn--prev").addEventListener("click", (e) => { e.stopPropagation(); go(-1); });
     el.querySelector(".carousel__btn--next").addEventListener("click", (e) => { e.stopPropagation(); go(1); });
   }
+
+  return el;
+}
+
+// Images for a project's card: its own photos, or the still of its 3D model.
+function getCardImages(p) {
+  const images = getImages(p);
+  return images.length || !p.poster ? images : [p.poster];
+}
+
+// Builds the 3D viewer for a project's STL models. three.js is only
+// downloaded here; if it can't run, the poster image stays in place.
+function buildModelViewer(p) {
+  const el = document.createElement("div");
+  el.className = "model-viewer";
+  el.innerHTML = `
+    <div class="model-viewer__stage">
+      <img class="model-viewer__poster" src="${p.poster}" alt="3D model of ${p.title}" />
+    </div>
+    <div class="model-viewer__bar">
+      <div class="model-viewer__parts">
+        ${p.models.map((m, i) => `<button class="chip" aria-pressed="${i === 0}">${m.label}</button>`).join("")}
+      </div>
+      <span class="model-viewer__hint">Loading 3D model…</span>
+      <div class="model-viewer__tools" hidden>
+        <button class="chip" data-tool="out" aria-label="Zoom out">−</button>
+        <button class="chip" data-tool="in" aria-label="Zoom in">+</button>
+        <button class="chip" data-tool="reset">Reset</button>
+      </div>
+    </div>
+  `;
+
+  const stage = el.querySelector(".model-viewer__stage");
+  const hint = el.querySelector(".model-viewer__hint");
+  const parts = [...el.querySelectorAll(".model-viewer__parts .chip")];
+  const fail = () => { hint.textContent = "The 3D model couldn't load."; };
+
+  import("./model-viewer.js").then(async ({ mountViewer }) => {
+    const viewer = mountViewer(stage);
+    try {
+      await viewer.show(p.models[0]);
+    } catch (err) {
+      viewer.canvas.remove();
+      throw err;
+    }
+    el.querySelector(".model-viewer__poster").remove();
+    hint.textContent = "Drag to rotate";
+
+    const tools = el.querySelector(".model-viewer__tools");
+    tools.hidden = false;
+    tools.addEventListener("click", (e) => {
+      const tool = e.target.dataset.tool;
+      if (tool === "in") viewer.zoomBy(1.25);
+      if (tool === "out") viewer.zoomBy(0.8);
+      if (tool === "reset") viewer.reset();
+    });
+
+    parts.forEach((btn, i) => btn.addEventListener("click", () => {
+      parts.forEach((b) => b.setAttribute("aria-pressed", b === btn));
+      viewer.show(p.models[i]).catch(fail);
+    }));
+  }).catch(fail);
 
   return el;
 }
