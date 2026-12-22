@@ -3,10 +3,13 @@
 //  Add, edit, or remove projects here. Both the homepage
 //  preview and the full projects page read from this list.
 //
-//  • The FIRST 2 projects show on the homepage preview.
+//  • The FIRST 4 projects show on the homepage preview.
 //  • ALL projects show on projects.html.
 //  • To feature different projects on the homepage, just
-//    reorder the array (top 2 = featured).
+//    reorder the array (top 4 = featured).
+//  • Optional fields: context (course, club, lab or event),
+//    tags, image/images/video, and either link + linkLabel
+//    or links: [{ url, label }] for more than one.
 // ============================================================
 
 const PROJECTS = [
@@ -27,6 +30,15 @@ const PROJECTS = [
     images: ["assets/seaad1.png","assets/seaad2.png","assets/seaad3.png"]//
   },
   {
+    slug: "surgical-grasper-attachment",
+    title: "Force-Sensing Surgical Grasper Attachment",
+    context: "GT Medical Robotics Club, Fall 2026",
+    year: "2026",
+    description:
+      "Built a clip-on attachment for surgical graspers that measures grip force and sounds an alarm when it passes a set threshold.",
+    tags: ["Arduino", "C++", "Fusion 360"]
+  },
+  {
     slug: "iv-failure-mode-detection",
     title: "Multisensor IV Failure-Mode Detection & Monitoring System",
     year: "2026",
@@ -43,6 +55,23 @@ const PROJECTS = [
     video: "assets/IIIV.mp4"
   },
   {
+    slug: "roominate",
+    title: "Roominate: Collaborative 3D Dorm Room Planner",
+    context: "HackGT 2026",
+    year: "2026",
+    description:
+      "Built a web app that helps roommates plan a shared dorm before move-in day, checking whether their combined furniture fits the room, budget, and housing rules. I built the 3D room design simulator, where users furnish a true-to-scale model with real IKEA and Amazon products, and the OpenAI-powered optimization features, which recommend room layouts and explain suggested changes. A deterministic TypeScript engine flags collisions, blocked doors, duplicate purchases, and overspending, so AI suggestions never override the fit and budget checks. Built in a team of three for HackGT 2026.",
+    tags: ["Next.js", "React", "TypeScript", "React Three Fiber", "Python", "FastAPI", "SQLite", "OpenAI API"],
+    links: [
+      { url: "https://github.com/jaydendayal/roominate", label: "View on GitHub" },
+      { url: "https://devpost.com/software/roominate-w92f1j", label: "View our Devpost" }
+    ],
+    images: [
+      "assets/roominate1.webp", "assets/roominate2.webp", "assets/roominate3.webp", "assets/roominate4.webp",
+      "assets/roominate5.webp", "assets/roominate6.webp", "assets/roominate7.webp", "assets/roominate8.webp"
+    ]
+  },
+  {
     slug: "injurfree-basketball",
     title: "InjurFree: Biomechanical Injury Prevention for Basketball Athletes",
     year: "2026",
@@ -50,13 +79,49 @@ const PROJECTS = [
 
 
     description:
-      "Developed a web applicaiton that processes basketball clips frame-by-frame for any injury-prone poses/movements; labels each timeframe with details on why it can be dangerous, and compiles an overall risk score for users. Used OpenCV and MediaPipe for computer vision analysis, SQLAlchemy and PostgreSQL for database management, and PyTorch for a machine learning framework. Built for SproutGT Hackathon 2026.",
+      "Developed a web application that processes basketball clips frame-by-frame for any injury-prone poses/movements; labels each timeframe with details on why it can be dangerous, and compiles an overall risk score for users. Used OpenCV and MediaPipe for computer vision analysis, SQLAlchemy and PostgreSQL for database management, and PyTorch for a machine learning framework. Built for SproutGT Hackathon 2026.",
 
 
     tags: ["OpenCV", "MediaPipe", "SQLAlchemy", "PostgreSQL", "Numpy", "PyTorch", "Next.js", "TypeScript", "React"],
     link: "https://devpost.com/software/injure-free",
     linkLabel: "View our Devpost",
     image: "assets/injurfree1.png"
+  },
+  {
+    slug: "egg-monitor",
+    title: "Electrogastrogram (EGG) Monitor for Gallstone-Risk Analysis in GLP-1 Patients",
+    context: "BMED 2250",
+    year: "2026",
+    description:
+      "Created a functional EGG monitor prototype that measures and analyzes gastric activity. Uses a Python script for reading and a MATLAB script for signal processing. Developed a MATLAB-only simulation to prove logic with 80 simulated gastric readings.",
+    tags: ["Python", "MATLAB", "Signal Processing"]
+  },
+  {
+    slug: "electrochemical-sensor-array",
+    title: "At-Line Electrochemical Sensor Array & Custom Electroplating Cap",
+    context: "Yeo Research Group",
+    year: "2026",
+    description:
+      "Fabricated 10+ configurations of an at-line electrochemical sensor array to measure crucial parameters in bioreactors. Designed and printed 5+ iterations of a custom cap used for electroplating in bulk.",
+    tags: ["Fusion 360", "3D Printing", "PDMS Molding", "Electroplating", "Soldering"]
+  },
+  {
+    slug: "unet-nuclei-prediction",
+    title: "U-Net Model for Nuclei Location Prediction",
+    context: "Integrative Systems Biology Lab",
+    year: "2026",
+    description:
+      "Currently developing a U-Net (convolutional neural network) trained on local lab data to predict nuclei location, offsetting the need to use dyes which may affect cell dynamics.",
+    tags: ["Python", "PyTorch", "Deep Learning"]
+  },
+  {
+    slug: "harlequin-ichthyosis-proposal",
+    title: "Ex Vivo Lentiviral Correction of ABCA12 in Basal Stem Cells for Infantile Harlequin Ichthyosis (Proposal)",
+    context: "BMED 3600",
+    year: "2026",
+    description:
+      "Proposed a stem cell and autograft hybrid therapy to address ABCA12 mutations responsible for Harlequin Ichthyosis. Presented proposal in poster and research paper format.",
+    tags: ["Gene Therapy", "Stem Cells", "Research Proposal"]
   },
   {
     slug: "tegaderm-redesign",
@@ -82,6 +147,23 @@ function getImages(p) {
   if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
   if (p.image && p.image.trim()) return [p.image.trim()];
   return [];
+}
+
+// Builds the tag row for a project, or nothing when it has no tags.
+function buildTags(p) {
+  if (!p.tags || !p.tags.length) return "";
+  return `<div class="project-card__tags">${p.tags.map((t) => `<span>${t}</span>`).join("")}</div>`;
+}
+
+// Builds the external link row for a project.
+// Supports both `link` + `linkLabel` and `links: [{ url, label }]`.
+function buildLinks(p) {
+  const links = p.links || (p.link ? [{ url: p.link, label: p.linkLabel }] : []);
+  if (!links.length) return "";
+  const items = links
+    .map((l) => `<a class="project-card__link" href="${l.url}" target="_blank" rel="noopener">${l.label || "View"} →</a>`)
+    .join("");
+  return `<div class="project-card__links">${items}</div>`;
 }
 
 // Lazily creates a singleton lightbox overlay on the document body.

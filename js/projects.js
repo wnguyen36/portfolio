@@ -9,19 +9,14 @@ function buildFullCard(p) {
   card.setAttribute("tabindex", "0");
   card.setAttribute("aria-label", `View project: ${p.title}`);
 
-  const tags = (p.tags || []).map(t => `<span>${t}</span>`).join("");
-
-  const link = p.link
-    ? `<a class="project-card__link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel || "View"} →</a>`
-    : "";
-
   card.innerHTML = `
     <div class="project-card__top">
       <h3 class="project-card__title">${p.title}</h3>
       <span class="project-card__year">${p.year}</span>
     </div>
-    <div class="project-card__tags">${tags}</div>
-    ${link}
+    ${p.context ? `<p class="project-card__context">${p.context}</p>` : ""}
+    ${buildTags(p)}
+    ${buildLinks(p)}
   `;
 
   const carousel = buildCarousel(getImages(p), p.title, { contain: !!p.imageContain });

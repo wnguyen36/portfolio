@@ -22,12 +22,6 @@ if (!project) {
   const images = getImages(project);
   const hasMedia = images.length || project.video;
 
-  const tags = (project.tags || []).map((t) => `<span>${t}</span>`).join("");
-
-  const link = project.link
-    ? `<a class="project-card__link" href="${project.link}" target="_blank" rel="noopener">${project.linkLabel || "View"} →</a>`
-    : "";
-
   const paragraphs = (project.description || project.blurb)
     .split("\n")
     .map((line) => line.trim())
@@ -39,15 +33,15 @@ if (!project) {
     <div class="section__head" data-reveal data-reveal-manual>
       <div>
         <h1 class="section__title">${project.title}</h1>
-        <p class="project-page__meta">${project.year}</p>
+        <p class="project-page__meta">${project.context ? `${project.context} · ` : ""}${project.year}</p>
       </div>
       <a href="projects.html" class="btn">← Back to projects</a>
     </div>
     ${hasMedia ? `<div class="project-page__hero" data-reveal data-reveal-manual id="_hero_slot"></div>` : ""}
     <div class="project-page__body" data-reveal data-reveal-manual>
       ${paragraphs}
-      <div class="project-card__tags">${tags}</div>
-      ${link}
+      ${buildTags(project)}
+      ${buildLinks(project)}
     </div>
   `;
 

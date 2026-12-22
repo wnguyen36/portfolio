@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -17,8 +17,9 @@
     <a href="#intro" class="nav__logo">William Nguyen</a>
     <ul class="nav__links">
       <li><a href="#intro">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
@@ -39,8 +40,72 @@
         <p class="intro__text">
           I'm William Nguyen, a Georgia Tech BME sophomore at the intersection of neuroscience, computing, and clinical hardware. My work spans single-nucleus RNA-seq analysis of Alzheimer's disease microglia, sensor-fusion firmware for medical devices, and biomechanical analysis platforms. If you work in computational biology, neurotech, or surgical robotics, I'd love to connect.
         </p>
+
+        <ul class="intro__links">
+          <li><a href="https://linkedin.com/in/wnguyen36" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/wnguyen36" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="assets/William_Nguyen_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+          <!-- Real address is assembled on click in main.js to deter scrapers -->
+          <li><a href="#intro" id="emailLink" data-user="wnguyen36" data-domain="gatech.edu">wnguyen36[at]gatech.edu</a></li>
+        </ul>
       </div>
     </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section" id="education">
+    <div class="section__head" data-reveal>
+      <h2 class="section__title">Education</h2>
+    </div>
+    <article class="entry" data-reveal>
+      <div class="entry__top">
+        <h3 class="entry__title">Georgia Institute of Technology</h3>
+        <span class="entry__date">Expected graduation Dec 2028</span>
+      </div>
+      <p class="entry__sub">B.S. in Biomedical Engineering</p>
+      <p class="entry__sub">Minor in Applications of AI/ML</p>
+    </article>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="section__head" data-reveal>
+      <h2 class="section__title">Experience</h2>
+    </div>
+    <article class="entry" data-reveal>
+      <div class="entry__top">
+        <h3 class="entry__title">Undergraduate Researcher, Biosensor Design &amp; Fabrication</h3>
+        <span class="entry__date">Aug 2026 – Present</span>
+      </div>
+      <p class="entry__sub">Yeo Research Group</p>
+      <ul class="entry__list">
+        <li>Develop an at-line electrochemical sensor array for 5 bioreactor parameters (pH, DO, CO2, glucose, cell count), working with a PhD mentor</li>
+        <li>Fabricated 10+ sensor configurations via PDMS molding, soldered interconnects, and epoxy encapsulation</li>
+        <li>Designed (Fusion 360) and 3D-printed 5+ iterations of a fixture cap that electroplates 6+ electrodes at once</li>
+      </ul>
+    </article>
+    <article class="entry" data-reveal>
+      <div class="entry__top">
+        <h3 class="entry__title">Undergraduate Researcher, Image Analysis</h3>
+        <span class="entry__date">Aug 2026 – Present</span>
+      </div>
+      <p class="entry__sub">Integrative Systems Biology Lab (Dr. Denis Tsygankov)</p>
+      <ul class="entry__list">
+        <li>Sole researcher developing a U-Net in PyTorch to predict nucleus location and shape from phase-contrast images</li>
+        <li>Built a Python pipeline for multi-GB time-lapses (11 positions, 702 frames each)</li>
+      </ul>
+    </article>
+    <article class="entry" data-reveal>
+      <div class="entry__top">
+        <h3 class="entry__title">Undergraduate Researcher</h3>
+        <span class="entry__date">June 2026 – July 2026</span>
+      </div>
+      <p class="entry__sub">Laboratory for Synthetic Immunity (Dr. Gabe Kwong)</p>
+      <ul class="entry__list">
+        <li>Researched photothermal control of CAR T-cell expression to reduce on-target, off-tumor toxicity (30 hrs/week)</li>
+        <li>Cloned and sequence-verified a HER2-targeting CAR construct, cultured MC38 tumor lines, and assisted with tumor dissociation and flow cytometry</li>
+      </ul>
+    </article>
   </section>
 
   <!-- PROJECTS (preview) -->
@@ -50,30 +115,8 @@
       <a href="projects.html" class="btn">See all projects →</a>
     </div>
     <div class="projects__grid" id="projectsPreview">
-      <!-- Top 2 projects injected here by JS -->
+      <!-- Top 4 projects injected here by JS -->
     </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <h2 class="section__title" data-reveal>Get in touch</h2>
-    <p class="contact__sub" data-reveal>
-      The best way to reach me is below. I look forward to connecting with you!
-    </p>
-    <ul class="contact__list" id="contactList">
-      <li data-reveal data-reveal-manual>
-        <span class="contact__label">Email</span>
-        <a href="mailto:wnguyen36@gatech.edu" class="contact__value">wnguyen36@gatech.edu</a>
-      </li>
-      <li data-reveal data-reveal-manual>
-        <span class="contact__label">LinkedIn</span>
-        <a href="https://linkedin.com/in/wnguyen36" target="_blank" rel="noopener" class="contact__value">linkedin.com/in/wnguyen36</a>
-      </li>
-      <li data-reveal data-reveal-manual>
-        <span class="contact__label">GitHub</span>
-        <a href="https://github.com/wnguyen36" target="_blank" rel="noopener" class="contact__value">github.com/wnguyen36</a>
-      </li>
-    </ul>
   </section>
 
   <footer class="footer">

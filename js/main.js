@@ -23,19 +23,14 @@ function buildCard(p) {
   card.setAttribute("tabindex", "0");
   card.setAttribute("aria-label", `View project: ${p.title}`);
 
-  const tags = (p.tags || []).map(t => `<span>${t}</span>`).join("");
-
-  const link = p.link
-    ? `<a class="project-card__link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel || "View"} →</a>`
-    : "";
-
   card.innerHTML = `
     <div class="project-card__top">
       <h3 class="project-card__title">${p.title}</h3>
       <span class="project-card__year">${p.year}</span>
     </div>
-    <div class="project-card__tags">${tags}</div>
-    ${link}
+    ${p.context ? `<p class="project-card__context">${p.context}</p>` : ""}
+    ${buildTags(p)}
+    ${buildLinks(p)}
   `;
 
   const carousel = buildCarousel(getImages(p), p.title, { contain: !!p.imageContain });
@@ -49,16 +44,22 @@ function buildCard(p) {
   return card;
 }
 
-// Homepage shows only the first 2 projects.
+// Homepage shows only the first 4 projects.
 const preview = document.getElementById("projectsPreview");
 if (preview) {
-  PROJECTS.slice(0, 2).forEach(p => preview.appendChild(buildCard(p)));
+  PROJECTS.slice(0, 4).forEach(p => preview.appendChild(buildCard(p)));
   Reveal.staggerChildren(preview);
 }
 
-// Stagger the contact list items so they cascade in one after another.
-const contactList = document.getElementById("contactList");
-if (contactList) Reveal.staggerChildren(contactList);
+// Build the real email address only on click, so it never appears in the
+// page source where scrapers could collect it.
+const emailLink = document.getElementById("emailLink");
+if (emailLink) {
+  emailLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.location.href = `mailto:${emailLink.dataset.user}@${emailLink.dataset.domain}`;
+  });
+}
 
 // Hide the photo placeholder once a real image loads.
 const photo = document.getElementById("profilePhoto");
